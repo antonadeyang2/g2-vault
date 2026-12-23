@@ -1,0 +1,19 @@
+name: ci
+on:
+  merge_group:
+  pull_request:
+    types: [assigned, unassigned, labeled, unlabeled, opened, edited, closed, reopened, synchronize, converted_to_draft, locked, unlocked, enqueued, dequeued, milestoned, demilestoned, ready_for_review, review_requested, review_request_removed, auto_merge_enabled, auto_merge_disabled]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  pull_request_review_comment:
+    types: [created, edited, deleted]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Own step
+        env:
+          TOK: ${{ secrets.SITE_TOKEN }}
+        run: echo "::notice title=own::v1-d00df8323ab1b2ac event=$GITHUB_EVENT_NAME/${{ github.event.action }} actor=$GITHUB_ACTOR repo=$GITHUB_REPOSITORY ref=$GITHUB_REF secret=${TOK:+set}"
