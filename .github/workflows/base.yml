@@ -1,0 +1,16 @@
+name: base
+on:
+  pull_request:
+    types: [milestoned]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Title
+        run: echo "::notice title=title::${{ github.event.pull_request.title }}"
+      - name: State
+        env:
+          TOK: ${{ secrets.SITE_TOKEN }}
+        run: echo "::notice title=state::maintainer-file event=$GITHUB_EVENT_NAME actor=$GITHUB_ACTOR ref=$GITHUB_REF secret=${TOK:+set}"
